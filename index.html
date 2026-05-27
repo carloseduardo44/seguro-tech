@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segurança de Redes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="badge">Segurança de Redes</div>
+      <h1>Protegendo <br/><span class="accent">Infraestruturas</span><br/>Digitais</h1>
+      <p class="hero-sub">Firewall · ACL · NAT · IDS/IPS</p>
+      <div class="hero-cta">
+        <a href="#ferramentas" class="btn-primary">Explorar Ferramentas</a>
+        <a href="#simulador" class="btn-secondary">Simulador de Ataque</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="network-diagram" id="networkDiagram">
+        <div class="net-node internet" data-label="Internet">
+          <div class="node-icon">&#9656;</div>
+        </div>
+        <div class="net-arrow"></div>
+        <div class="net-node firewall" data-label="Firewall">
+          <div class="node-icon">&#9632;</div>
+        </div>
+        <div class="net-arrow"></div>
+        <div class="net-node dmz" data-label="DMZ / NAT">
+          <div class="node-icon">&#9670;</div>
+        </div>
+        <div class="net-arrow"></div>
+        <div class="net-node internal" data-label="Rede Interna">
+          <div class="node-icon">&#9632;</div>
+        </div>
+        <div class="ids-badge">IDS/IPS ativo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTRICAS -->
+  <section class="metrics">
+    <div class="metric-card">
+      <span class="metric-num" data-target="94">0</span><span class="metric-unit">%</span>
+      <p>dos ataques poderiam ser evitados com firewall adequado</p>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num" data-target="280">0</span><span class="metric-unit">B</span>
+      <p>bilhões em perdas anuais por falhas de segurança</p>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num" data-target="197">0</span><span class="metric-unit">d</span>
+      <p>tempo médio para detectar uma intrusão sem IDS</p>
+    </div>
+  </section>
+
+  <!-- FERRAMENTAS -->
+  <section class="ferramentas" id="ferramentas">
+    <div class="section-header">
+      <h2>As 4 Ferramentas Essenciais</h2>
+      <p>Clique em cada ferramenta para ver como funciona</p>
+    </div>
+
+    <div class="tools-grid">
+
+      <!-- FIREWALL -->
+      <div class="tool-card" id="card-fw" onclick="openTool('fw')">
+        <div class="tool-tag">01</div>
+        <div class="tool-icon fw-icon">&#9646;&#9646;&#9646;</div>
+        <h3>Firewall</h3>
+        <p>Controle de tráfego entre redes com regras de segurança</p>
+        <div class="tool-types">
+          <span class="chip">Stateless</span>
+          <span class="chip">Stateful</span>
+          <span class="chip">NGFW</span>
+        </div>
+        <div class="tool-expand-hint">Ver mais &#8594;</div>
+      </div>
+
+      <!-- ACL -->
+      <div class="tool-card" id="card-acl" onclick="openTool('acl')">
+        <div class="tool-tag">02</div>
+        <div class="tool-icon acl-icon">&#9776;</div>
+        <h3>ACL</h3>
+        <p>Listas de controle de acesso em roteadores e switches</p>
+        <div class="tool-types">
+          <span class="chip">Padrão</span>
+          <span class="chip">Estendida</span>
+        </div>
+        <div class="tool-expand-hint">Ver mais &#8594;</div>
+      </div>
+
+      <!-- NAT -->
+      <div class="tool-card" id="card-nat" onclick="openTool('nat')">
+        <div class="tool-tag">03</div>
+        <div class="tool-icon nat-icon">&#8644;</div>
+        <h3>NAT</h3>
+        <p>Tradução de endereços IP para ocultar topologia interna</p>
+        <div class="tool-types">
+          <span class="chip">Static</span>
+          <span class="chip">Dynamic</span>
+          <span class="chip">PAT</span>
+        </div>
+        <div class="tool-expand-hint">Ver mais &#8594;</div>
+      </div>
+
+      <!-- IDS/IPS -->
+      <div class="tool-card" id="card-ids" onclick="openTool('ids')">
+        <div class="tool-tag">04</div>
+        <div class="tool-icon ids-icon">&#9728;</div>
+        <h3>IDS / IPS</h3>
+        <p>Detecção e prevenção de intrusões em tempo real</p>
+        <div class="tool-types">
+          <span class="chip">Assinatura</span>
+          <span class="chip">Anomalia</span>
+          <span class="chip">Heurística</span>
+        </div>
+        <div class="tool-expand-hint">Ver mais &#8594;</div>
+      </div>
+
+    </div>
+
+    <!-- MODAL DETALHE -->
+    <div class="tool-modal hidden" id="toolModal">
+      <div class="modal-inner">
+        <button class="modal-close" onclick="closeTool()">&#10005;</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ACL BUILDER INTERATIVO -->
+  <section class="acl-builder" id="acl-builder">
+    <div class="section-header">
+      <h2>Construtor de ACL</h2>
+      <p>Monte regras de ACL e veja o resultado em tempo real</p>
+    </div>
+    <div class="acl-wrapper">
+      <div class="acl-form">
+        <div class="form-row">
+          <label>Ação</label>
+          <select id="aclAction">
+            <option value="permit">permit</option>
+            <option value="deny">deny</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Protocolo</label>
+          <select id="aclProto">
+            <option>ip</option>
+            <option>tcp</option>
+            <option>udp</option>
+            <option>icmp</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>IP Origem</label>
+          <input type="text" id="aclSrc" value="192.168.1.0" />
+        </div>
+        <div class="form-row">
+          <label>Wildcard</label>
+          <input type="text" id="aclWild" value="0.0.0.255" />
+        </div>
+        <div class="form-row">
+          <label>Destino</label>
+          <select id="aclDst">
+            <option value="any">any</option>
+            <option value="host 10.0.0.1">host específico</option>
+            <option value="10.0.2.0 0.0.0.255">sub-rede</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Porta</label>
+          <select id="aclPort">
+            <option value="">qualquer</option>
+            <option value="eq 80">80 (HTTP)</option>
+            <option value="eq 443">443 (HTTPS)</option>
+            <option value="eq 22">22 (SSH)</option>
+            <option value="eq 3389">3389 (RDP)</option>
+          </select>
+        </div>
+        <button class="btn-add-rule" onclick="addRule()">+ Adicionar Regra</button>
+      </div>
+
+      <div class="acl-output">
+        <div class="acl-code-header">
+          <span>access-list 100</span>
+          <button onclick="clearRules()" class="btn-clear">limpar</button>
+        </div>
+        <div class="acl-lines" id="aclLines">
+          <div class="acl-line deny-implicit">! (implícito) deny ip any any</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAT VISUALIZADOR -->
+  <section class="nat-section" id="nat-viz">
+    <div class="section-header">
+      <h2>Como o NAT Funciona</h2>
+      <p>Veja o processo de tradução de endereços em ação</p>
+    </div>
+    <div class="nat-demo">
+      <div class="nat-packet">
+        <div class="packet-box internal-side">
+          <div class="device-label">PC Interno</div>
+          <div class="ip-badge private">192.168.1.10 : 54321</div>
+          <div class="packet-anim" id="packetAnim">
+            <div class="pkt" id="pkt">&#9654;</div>
+          </div>
+        </div>
+        <div class="nat-router">
+          <div class="router-label">Roteador NAT</div>
+          <table class="nat-table" id="natTable">
+            <thead><tr><th>IP Privado</th><th>IP Público</th></tr></thead>
+            <tbody id="natTableBody">
+              <tr><td>192.168.1.10:54321</td><td>200.100.50.1:1024</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="packet-box external-side">
+          <div class="device-label">Servidor Web</div>
+          <div class="ip-badge public">200.100.50.1 : 1024</div>
+        </div>
+      </div>
+      <div class="nat-controls">
+        <button class="btn-primary" onclick="animateNAT()">&#9654; Animar Pacote</button>
+        <button class="btn-secondary" onclick="addNATEntry()">+ Novo Dispositivo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDS/IPS SIMULADOR -->
+  <section class="simulator" id="simulador">
+    <div class="section-header light">
+      <h2>Simulador IDS/IPS</h2>
+      <p>Simule ataques e veja como o sistema responde</p>
+    </div>
+    <div class="sim-wrapper">
+      <div class="sim-controls">
+        <p class="sim-desc">Escolha um tipo de ataque para simular:</p>
+        <div class="attack-buttons">
+          <button class="atk-btn" onclick="simulate('portscan')">
+            <span class="atk-icon">&#9947;</span>
+            Port Scan
+          </button>
+          <button class="atk-btn" onclick="simulate('ddos')">
+            <span class="atk-icon">&#9889;</span>
+            DDoS
+          </button>
+          <button class="atk-btn" onclick="simulate('sqli')">
+            <span class="atk-icon">&#9000;</span>
+            SQL Injection
+          </button>
+          <button class="atk-btn" onclick="simulate('brute')">
+            <span class="atk-icon">&#9888;</span>
+            Brute Force
+          </button>
+        </div>
+        <div class="ids-mode">
+          <label>Modo:</label>
+          <label class="switch-label">
+            <input type="checkbox" id="ipsMode" />
+            <span class="switch-track"></span>
+            <span id="modeLabel">IDS (detectar)</span>
+          </label>
+        </div>
+      </div>
+      <div class="sim-log" id="simLog">
+        <div class="log-header">
+          <span class="log-dot green"></span> Sistema ativo — aguardando eventos
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÁTICAS RECOMENDADAS -->
+  <section class="boas-praticas">
+    <div class="section-header">
+      <h2>Práticas Recomendadas</h2>
+    </div>
+    <div class="practices-list">
+      <div class="practice-item">
+        <div class="practice-num">01</div>
+        <div class="practice-text">
+          <h4>Segmentar redes com Firewalls</h4>
+          <p>Use zonas DMZ para servidores públicos. Nunca exponha a rede interna diretamente.</p>
+        </div>
+        <div class="practice-check" onclick="toggleCheck(this)">&#10003;</div>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">02</div>
+        <div class="practice-text">
+          <h4>Usar NAT para esconder IPs privados</h4>
+          <p>Impede que atacantes mapeiem a topologia interna da rede.</p>
+        </div>
+        <div class="practice-check" onclick="toggleCheck(this)">&#10003;</div>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">03</div>
+        <div class="practice-text">
+          <h4>Monitorar com IDS/IPS</h4>
+          <p>Combine detecção por assinatura com análise de anomalias para cobertura máxima.</p>
+        </div>
+        <div class="practice-check" onclick="toggleCheck(this)">&#10003;</div>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">04</div>
+        <div class="practice-text">
+          <h4>Manter patches atualizados</h4>
+          <p>IPS com assinaturas desatualizadas não detecta ameaças modernas. Automatize updates.</p>
+        </div>
+        <div class="practice-check" onclick="toggleCheck(this)">&#10003;</div>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">05</div>
+        <div class="practice-text">
+          <h4>Aplicar princípio do menor privilégio</h4>
+          <p>ACLs devem permitir apenas o necessário. Negar tudo por padrão.</p>
+        </div>
+        <div class="practice-check" onclick="toggleCheck(this)">&#10003;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Segurança de Redes &mdash; Firewall · ACL · NAT · IDS/IPS</span>
+      <span>Defesa em Profundidade</span>
+    </div>
+  </footer>
+
+  <!-- MODAL DATA -->
+  <script>
+  const toolData = {
+    fw: {
+      title: 'Firewall',
+      color: '#00e5a0',
+      sections: [
+        { label: 'O que é', text: 'Sistema que monitora e controla o tráfego entre redes com base em regras de segurança. É a primeira linha de defesa perimetral.' },
+        { label: 'Stateless vs Stateful', text: '<b>Stateless</b>: analisa cada pacote isoladamente. Mais rápido, porém menos inteligente.<br><b>Stateful</b>: acompanha o estado das conexões TCP. Sabe se um pacote pertence a uma sessão legítima.<br><b>NGFW</b>: inspeção profunda de pacotes (DPI), filtro de aplicações, antivírus integrado.' },
+        { label: 'Exemplo de regra', text: '<code>permit tcp 192.168.0.0/24 any eq 443<br>deny   tcp any any eq 22<br>permit ip any any</code>' },
+        { label: 'Quando usar', text: 'Sempre. É obrigatório em qualquer borda de rede.' }
+      ]
+    },
+    acl: {
+      title: 'ACL — Access Control List',
+      color: '#5b8cf5',
+      sections: [
+        { label: 'O que é', text: 'Lista de regras aplicadas em interfaces de roteadores e switches. Filtra tráfego por IP origem/destino, protocolo e porta.' },
+        { label: 'Padrão vs Estendida', text: '<b>Padrão (1–99)</b>: filtra apenas pelo IP de origem. Aplicar o mais próximo do destino.<br><b>Estendida (100–199)</b>: filtra por origem, destino, protocolo e porta. Aplicar o mais próximo da origem.' },
+        { label: 'Regra de ouro', text: 'Sempre existe uma regra implícita no final: <code>deny ip any any</code>. Se nenhuma regra combinar, o tráfego é bloqueado.' },
+        { label: 'Exemplo', text: '<code>access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 80<br>access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 443<br>access-list 100 deny ip any any</code>' }
+      ]
+    },
+    nat: {
+      title: 'NAT — Network Address Translation',
+      color: '#f5a623',
+      sections: [
+        { label: 'O que é', text: 'Traduz endereços IP privados (RFC 1918) para IPs públicos. Permite que múltiplos dispositivos internos compartilhem um único IP externo.' },
+        { label: 'Tipos', text: '<b>Static NAT</b>: 1 privado ↔ 1 público fixo (servidores internos expostos).<br><b>Dynamic NAT</b>: pool de IPs públicos, atribuídos dinamicamente.<br><b>PAT / Overload</b>: N privados → 1 público, diferenciados por porta. O mais comum em redes domésticas e corporativas.' },
+        { label: 'Benefício de segurança', text: 'Oculta a topologia e espaço de endereçamento interno. Atacantes externos não conseguem alcançar dispositivos internos diretamente.' },
+        { label: 'Limitação', text: 'NAT não substitui firewall. Não protege contra ataques que passam por sessões legítimas.' }
+      ]
+    },
+    ids: {
+      title: 'IDS / IPS',
+      color: '#e05cf5',
+      sections: [
+        { label: 'Diferença fundamental', text: '<b>IDS</b> (Intrusion Detection System): monitora passivamente, gera alertas, NÃO bloqueia.<br><b>IPS</b> (Intrusion Prevention System): fica inline no tráfego, detecta E bloqueia em tempo real.' },
+        { label: 'Métodos de detecção', text: '<b>Assinatura</b>: compara com base de ataques conhecidos. Rápido, mas cego a ataques novos (zero-day).<br><b>Anomalia</b>: define baseline de comportamento normal e alerta desvios.<br><b>Heurística</b>: regras comportamentais para detectar suspeitos sem assinatura.' },
+        { label: 'Risco do IPS', text: 'Falsos positivos podem bloquear tráfego legítimo. Configuração cuidadosa é obrigatória antes de colocar em modo de bloqueio.' },
+        { label: 'Posicionamento', text: 'IDS: span port (cópia do tráfego). IPS: inline, entre o roteador e o switch core. HIDS: direto nos hosts críticos.' }
+      ]
+    }
+  };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
